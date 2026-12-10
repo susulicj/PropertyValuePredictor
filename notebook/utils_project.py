@@ -24,3 +24,26 @@ def get_column_types(df: pd.DataFrame, should_print: bool = False, exclude: list
         print(categorical_columns)
 
     return numeric_columns, categorical_columns
+
+
+def extract_date_features(value):
+    """Extract sale year and month from decimal year."""
+
+    if pd.isna(value):
+        return pd.Series({
+            "SALE_YEAR": np.nan,
+            "SALE_MONTH": np.nan
+        })
+
+    year = int(value)
+    decimal_part = value - year
+
+    month = int(round(decimal_part * 12)) + 1
+
+    if month > 12:
+        month = 12
+
+    return pd.Series({
+        "SALE_YEAR": year,
+        "SALE_MONTH": month
+    })
