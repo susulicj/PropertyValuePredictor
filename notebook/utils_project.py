@@ -55,6 +55,23 @@ def plot_boxplot(data, column, title=None, xlabel=None, figsize=(10, 4),
     fig.tight_layout()
     plt.show()
 
+
+def plot_boxplot_series(series, title=None, xlabel=None, figsize=(10, 4),
+                        thousands_sep=True, color=None):
+    fig, ax = plt.subplots(figsize=figsize)
+
+    sns.boxplot(x=series, ax=ax, color=color)
+
+    if thousands_sep:
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f'{int(x):,}'))
+
+    name = series.name or "values"
+    ax.set_title(title or f"Boxplot of {name}")
+    ax.set_xlabel(xlabel or name)
+
+    fig.tight_layout()
+    plt.show()
+
 def extract_date_features(value):
     """Extract sale year and month from decimal year."""
 
