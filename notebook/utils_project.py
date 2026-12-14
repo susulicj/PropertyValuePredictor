@@ -10,6 +10,9 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, KFold, RandomizedSearchCV
 from sklearn.pipeline import Pipeline
+import matplotlib.pyplot as plt
+import seaborn as sns
+from matplotlib.ticker import FuncFormatter
 
 def month_year_to_decimal(value: str) -> float:
     """Convert 'MM-YYYY' to a decimal year, e.g. '11-2015' -> 2015.8333"""
@@ -36,6 +39,21 @@ def get_column_types(df: pd.DataFrame, should_print: bool = False, exclude: list
 
     return numeric_columns, categorical_columns
 
+
+def plot_boxplot(data, column, title=None, xlabel=None, figsize=(10, 4),
+                 thousands_sep=True, color=None):
+    fig, ax = plt.subplots(figsize=figsize)
+
+    sns.boxplot(x=data[column], ax=ax, color=color)
+
+    if thousands_sep:
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f'{int(x):,}'))
+
+    ax.set_title(title or f"Boxplot of {column}")
+    ax.set_xlabel(xlabel or column)
+
+    fig.tight_layout()
+    plt.show()
 
 def extract_date_features(value):
     """Extract sale year and month from decimal year."""

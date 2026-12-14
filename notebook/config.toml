@@ -1,0 +1,2 @@
+[training]
+nan_values_handling = "IMPUTE_MEDIAN" # options: DROP, IMPUTE_MEDIAN
