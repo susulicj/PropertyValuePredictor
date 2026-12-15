@@ -85,3 +85,33 @@ def log_transform_skewed(df, right_skewed, left_skewed, reflect_max=None):
     df[left_skewed] = np.log1p((reflect_max - df[left_skewed]).clip(lower=0))
 
     return df, reflect_max
+
+
+def fit_outlier_caps(df, iqr_cols=(), percentile_cols=(), fixed_caps=None,
+                     iqr_factor=1.5, percentiles=(0.01, 0.99)):
+    """Compute clipping bounds per column. Call on TRAIN data only.
+
+    iqr_cols:        bounds = Q1 - 1.5*IQR, Q3 + 1.5*IQR
+    percentile_cols: bounds = 1st and 99th percentile (for columns where IQR flags too much)
+    fixed_caps:      {col: (lower, upper)} domain limits, None = no limit on that side
+
+    Returns {col: (lower, upper)} to pass to apply_outlier_caps.
+    """
+    caps = {}
+    for col in iqr_cols:
+        q1, q3 = df[col].quantile([0.25, 0.75])
+        iqr = q3 - q1
+        caps[col] = (q1 - iqr_factor * iqr, q3 + iqr_factor * iqr)
+    for col in percentile_cols:
+        lower, upper = df[col].quantile(list(percentiles))
+        caps[col] = (lower, upper)
+    caps.update(fixed_caps or {})
+    return caps
+
+
+def apply_outlier_caps(df, caps):
+    """Clip columns to the bounds from fit_outlier_caps. Use on both train and test."""
+    df = df.copy()
+    for col, (lower, upper) in caps.items():
+        df[col] = df[col].clip(lower=lower, upper=upper)
+    return df
