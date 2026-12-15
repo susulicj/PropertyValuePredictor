@@ -226,3 +226,17 @@ __marimo__/
 .streamlit/secrets.toml
 
 notebook/train_test_data/**/*.csv
+
+# Added from commit 695cc54 (init)
+*.csv
+*.env
+.env.*
+*.local
+*.tmp
+*.bak
+*~
+.pdm.toml
+poetry.toml
+*.py,cover
+pyrightconfig.json
+site/
