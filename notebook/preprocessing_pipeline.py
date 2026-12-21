@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+from sklearn.model_selection import KFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, TargetEncoder
 
@@ -189,8 +190,7 @@ def make_preprocessor(
                 TargetEncoder(
                     target_type="continuous",
                     smooth="auto",
-                    cv=5,
-                    random_state=42,
+                    cv=KFold(n_splits=5, shuffle=True, random_state=42),
                 ),
             ),
             ("scaler", StandardScaler()),
