@@ -26,3 +26,4 @@ Za **LAND_AREA**, prvo ukloniti glupe podatke, pa onda raditi logaritamsko balan
 
 za **GARAGE**: Sve vrednosti vece od 6 su outlieri jer ih je manje od 1%. Kako su vecinom podaci smisleni, a ima ekstrema, odseci podatke za garaze vece od 20, a ostale hendlovati sa **Cap the floors** tj. setovati te vrednosti za gornju granicu. Gornja granica je 7.
 
+Stacking MAE: 79295.76 ± 1789.01 OLD
